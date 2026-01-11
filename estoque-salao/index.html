@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Controle de Estoque</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h2>🔐 Login</h2>
+  <input id="email" placeholder="Email">
+  <input id="senha" type="password" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+<header>
+  <h1>📦 Estoque do Salão</h1>
+  <button onclick="logout()">Sair</button>
+</header>
+
+<nav>
+  <button onclick="mostrarAba('estoque')">📦 Estoque</button>
+  <button onclick="mostrarAba('consumo')">🍾 Consumo</button>
+  <button onclick="mostrarAba('faltando')">
+    ⚠️ Em Falta <span id="contadorFalta" class="contador">0</span>
+  </button>
+</nav>
+
+<!-- ESTOQUE -->
+<section id="estoque">
+  <div class="form">
+    <input id="produto" placeholder="Produto">
+    <input id="categoria" placeholder="Categoria">
+    <input id="quantidade" type="number" placeholder="Quantidade">
+    <input id="minimo" type="number" placeholder="Estoque mínimo">
+    <input id="fornecedor" placeholder="Fornecedor">
+    <input id="link" placeholder="Link">
+    <button onclick="adicionar()">Salvar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Qtd</th>
+        <th>Mín</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>  
+</section>
+
+<!-- CONSUMO -->
+<section id="consumo" style="display:none">
+  <h2>🍾 Consumo de Festa</h2>
+  <select id="produtoConsumo"></select>
+  <input id="qtdConsumo" type="number" placeholder="Quantidade usada">
+  <button onclick="registrarConsumo()">Registrar</button>
+</section>
+
+<!-- FALTANDO -->
+<section id="faltando" style="display:none">
+  <h2>⚠️ Itens em Falta</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Qtd</th>
+        <th>Mín</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaFaltando"></tbody>
+  </table>
+</section>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
